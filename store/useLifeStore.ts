@@ -123,7 +123,7 @@ interface LifeState {
   // Settings & Profile
   settings: UserSettings;
   updateSettings: (fields: Partial<UserSettings>) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
 
   // Tasks
   tasks: Task[];
@@ -247,9 +247,9 @@ export const useLifeStore = create<LifeState>()(
         set((state) => ({
           settings: { ...state.settings, ...fields },
         })),
-      logout: () => {
+      logout: async () => {
         const supabase = createClient();
-        supabase.auth.signOut();
+        await supabase.auth.signOut();
         set((state) => ({
           settings: { ...state.settings, isLoggedIn: false },
         }));

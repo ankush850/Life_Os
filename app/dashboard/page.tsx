@@ -1320,8 +1320,8 @@ export default function DashboardPage() {
                   {(store.settings.name || "Ankush").split(" ").map((n) => n[0]).join("")}
                 </div>
                 <button type="button"
-                  onClick={() => {
-                    store.logout();
+                  onClick={async () => {
+                    await store.logout();
                     push("/login");
                   }}
                   className="opacity-0 w-0 overflow-hidden group-hover:w-8 group-hover:opacity-100 group-hover:ml-2 h-8 shrink-0 rounded-full bg-rose-500/10 hover:bg-rose-500/20 flex items-center justify-center text-rose-400 transition-all duration-300 cursor-pointer"
@@ -1406,8 +1406,8 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <button type="button"
-                  onClick={() => {
-                    store.logout();
+                  onClick={async () => {
+                    await store.logout();
                     push("/login");
                   }}
                   className="px-4 py-2 rounded-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
