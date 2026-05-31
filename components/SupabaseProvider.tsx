@@ -21,7 +21,6 @@ export default function SupabaseProvider({
   const unsubStoreRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    // Check for existing session on mount
     const initSession = async () => {
       const {
         data: { user },
@@ -31,6 +30,11 @@ export default function SupabaseProvider({
         userIdRef.current = user.id;
         await loadUserData(user.id);
         startStoreSync(user.id);
+      } else {
+        const currentStore = useLifeStore.getState();
+        if (currentStore.settings.isLoggedIn) {
+          currentStore.updateSettings({ isLoggedIn: false });
+        }
       }
     };
 
