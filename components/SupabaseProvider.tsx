@@ -29,7 +29,7 @@ export default function SupabaseProvider({
       if (user) {
         userIdRef.current = user.id;
         await loadUserData(user.id);
-        startStoreSync(user.id);
+        startStoreSync();
       } else {
         const currentStore = useLifeStore.getState();
         if (currentStore.settings.isLoggedIn) {
@@ -48,7 +48,7 @@ export default function SupabaseProvider({
         const userId = session.user.id;
         userIdRef.current = userId;
         await loadUserData(userId);
-        startStoreSync(userId);
+        startStoreSync();
       }
 
       if (event === "SIGNED_OUT") {
@@ -72,7 +72,7 @@ export default function SupabaseProvider({
   /**
    * Subscribe to Zustand store changes and auto-save to Supabase.
    */
-  function startStoreSync(_userId: string) {
+  function startStoreSync() {
     // Clean up existing subscription if any
     stopStoreSync();
 
