@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLifeStore } from "@/store/useLifeStore";
-import { Mail } from "lucide-react";
+import { Mail, Flame, Terminal, Wallet, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
 
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -122,9 +122,36 @@ export default function LandingPage() {
           >
             Home
           </a>
-          <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium">Studio</a>
-          <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium">About</a>
-          <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium">Journal</a>
+          <a
+            href="#studio"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+          >
+            Studio
+          </a>
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+          >
+            About
+          </a>
+          <a
+            href="#journal"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("journal")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+          >
+            Journal
+          </a>
           <a
             href="#reach-us"
             onClick={(e) => {
@@ -174,7 +201,7 @@ export default function LandingPage() {
 
             <button
               onClick={() => push("/login")}
-              className="liquid-glass rounded-full px-8 py-4 text-sm font-medium text-white/80 hover:text-white hover:scale-[1.03] transition-all duration-300"
+              className="liquid-glass rounded-full px-8 py-4 text-sm font-medium text-black hover:text-black/85 hover:scale-[1.03] transition-all duration-300"
             >
               Explore LifeOS
             </button>
@@ -182,6 +209,314 @@ export default function LandingPage() {
 
         </div>
       </main>
+
+      {/* ------------------------------------- */}
+      {/* STUDIO SECTION */}
+      {/* ------------------------------------- */}
+      <section
+        id="studio"
+        className="relative z-10 w-full max-w-6xl mx-auto px-8 py-24 mt-12 md:mt-24"
+      >
+        <div className="flex flex-col items-center text-center gap-6 mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 text-[#D4AF7A]"
+          >
+            <span className="text-xs font-bold uppercase tracking-[0.2em]">Our Ecosystem</span>
+            <div className="h-[1px] w-8 bg-[#D4AF7A]/50"></div>
+          </motion.div>
+
+          <h2
+            className="text-4xl sm:text-5xl md:text-6xl font-normal leading-tight text-white tracking-tight"
+            style={{ fontFamily: "'Instrument Serif', serif" }}
+          >
+            The systems behind your growth.
+          </h2>
+
+          <p className="text-white/60 text-sm sm:text-base max-w-2xl leading-relaxed font-light">
+            LifeOS combines focus management, engineering progression, financial intelligence, and planning into one unified workspace.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {/* Card 1: Focus Engine */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="liquid-glass rounded-[2rem] p-8 md:p-10 border border-white/5 hover:border-white/10 hover:bg-white/5 transition-all duration-500 group flex flex-col gap-6"
+          >
+            <div className="size-12 rounded-2xl bg-[#D4AF7A]/10 text-[#D4AF7A] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Flame size={24} />
+            </div>
+            <div className="flex flex-col gap-3">
+              <h3 className="text-2xl font-normal text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>Focus Engine</h3>
+              <p className="text-white/60 text-sm md:text-base leading-relaxed font-light">
+                Track deep work sessions, build consistency, and eliminate distractions with measurable focus metrics.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Card 2: Engineering Mode */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="liquid-glass rounded-[2rem] p-8 md:p-10 border border-white/5 hover:border-white/10 hover:bg-white/5 transition-all duration-500 group flex flex-col gap-6"
+          >
+            <div className="size-12 rounded-2xl bg-[#D4AF7A]/10 text-[#D4AF7A] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Terminal size={24} />
+            </div>
+            <div className="flex flex-col gap-3">
+              <h3 className="text-2xl font-normal text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>Engineering Mode</h3>
+              <p className="text-white/60 text-sm md:text-base leading-relaxed font-light">
+                Monitor DSA progress, language learning hours, computer science mastery, and unfinished learning commitments.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Card 3: Financial Engine */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="liquid-glass rounded-[2rem] p-8 md:p-10 border border-white/5 hover:border-white/10 hover:bg-white/5 transition-all duration-500 group flex flex-col gap-6"
+          >
+            <div className="size-12 rounded-2xl bg-[#D4AF7A]/10 text-[#D4AF7A] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Wallet size={24} />
+            </div>
+            <div className="flex flex-col gap-3">
+              <h3 className="text-2xl font-normal text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>Financial Engine</h3>
+              <p className="text-white/60 text-sm md:text-base leading-relaxed font-light">
+                Understand spending patterns, predict budget overruns, and maintain long-term financial discipline.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Card 4: Planner */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="liquid-glass rounded-[2rem] p-8 md:p-10 border border-white/5 hover:border-white/10 hover:bg-white/5 transition-all duration-500 group flex flex-col gap-6"
+          >
+            <div className="size-12 rounded-2xl bg-[#D4AF7A]/10 text-[#D4AF7A] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Calendar size={24} />
+            </div>
+            <div className="flex flex-col gap-3">
+              <h3 className="text-2xl font-normal text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>Planner</h3>
+              <p className="text-white/60 text-sm md:text-base leading-relaxed font-light">
+                Capture tasks, organize projects, and execute your goals without friction.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ------------------------------------- */}
+      {/* ABOUT SECTION */}
+      {/* ------------------------------------- */}
+      <section
+        id="about"
+        className="relative z-10 w-full max-w-6xl mx-auto px-8 py-14 mt-8 md:mt-16"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="liquid-glass rounded-[2.5rem] py-12 px-8 md:py-14 md:px-16 border border-white/10 flex flex-col gap-10"
+        >
+          {/* Section Header */}
+          <div className="flex flex-col gap-4 text-left">
+            <div className="inline-flex items-center gap-2 text-[#D4AF7A]">
+              <span className="text-xs font-bold uppercase tracking-[0.2em]">About LifeOS</span>
+              <div className="h-[1px] w-8 bg-[#D4AF7A]/50"></div>
+            </div>
+            <h2
+              className="text-5xl md:text-6xl font-normal leading-tight text-white tracking-tight"
+              style={{ fontFamily: "'Instrument Serif', serif" }}
+            >
+              Modern life is fragmented.
+            </h2>
+          </div>
+
+          {/* Core Description Container */}
+          <div
+            className="flex flex-col gap-8 w-full max-w-[70%] text-white/70 text-sm md:text-base leading-relaxed font-light text-left"
+            style={{ lineHeight: '1.8' }}
+          >
+            <p>
+              Our goals live in one app. Tasks in another. Learning progress disappears into notebooks. Financial decisions are scattered across spreadsheets and statements.
+            </p>
+            <p className="text-white font-medium text-base md:text-lg">
+              LifeOS was created to bring everything together.
+            </p>
+            <p>
+              A personal operating system for ambitious individuals seeking clarity, focus, and measurable growth. By unifying productivity, learning, financial awareness, and planning into a single workspace, LifeOS turns scattered efforts into intentional progress.
+            </p>
+          </div>
+
+          {/* Thin Gold Divider Line */}
+          <div className="w-full h-[0.5px] bg-gradient-to-r from-transparent via-[#D4A45F]/20 to-transparent mt-8 mb-4"></div>
+
+          {/* Integrated Philosophy Section */}
+          <div className="relative w-full flex flex-col items-center justify-center gap-5 text-center py-4">
+            {/* Subtle Star Particles (Low opacity) */}
+            <svg className="absolute -top-2 left-[20%] size-2.5 text-[#D4A45F]/15 animate-pulse pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z" />
+            </svg>
+            <svg className="absolute bottom-2 right-[20%] size-2 text-[#D4A45F]/20 animate-pulse pointer-events-none" fill="currentColor" viewBox="0 0 24 24" style={{ animationDelay: '1s' }}>
+              <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z" />
+            </svg>
+
+            {/* Gold Label */}
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#D4A45F]">
+                THE PHILOSOPHY
+              </span>
+            </div>
+
+            {/* Subheading (Elegant Serif in Soft Ivory) */}
+            <p 
+              className="text-lg md:text-xl font-light text-[#F5F2EA]/80 tracking-wide max-w-2xl"
+              style={{ fontFamily: "'Cormorant Garamond', 'Instrument Serif', serif" }}
+            >
+              Because growth should not feel chaotic.
+            </p>
+
+            {/* Large Glowing Hero Statement */}
+            <h3 
+              className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#F5F2EA] to-[#D4A45F]/95 drop-shadow-[0_0_10px_rgba(212,164,95,0.1)] select-none leading-none mt-1"
+              style={{ fontFamily: "'Instrument Serif', serif" }}
+            >
+              It should feel intentional.
+            </h3>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ------------------------------------- */}
+      {/* JOURNAL SECTION */}
+      {/* ------------------------------------- */}
+      <section
+        id="journal"
+        className="relative z-10 w-full max-w-6xl mx-auto px-8 py-24 mt-12 md:mt-24"
+      >
+        <div className="flex flex-col items-center text-center gap-6 mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 text-[#D4AF7A]"
+          >
+            <span className="text-xs font-bold uppercase tracking-[0.2em]">JOURNAL</span>
+            <div className="h-[1px] w-8 bg-[#D4AF7A]/50"></div>
+          </motion.div>
+
+          <h2
+            className="text-4xl sm:text-5xl md:text-6xl font-normal leading-tight text-white tracking-tight max-w-4xl"
+            style={{ fontFamily: "'Instrument Serif', serif" }}
+          >
+            A collection of ideas, lessons, and reflections on focus, engineering, personal growth, and intentional living.
+          </h2>
+
+          <p className="text-white/60 text-sm sm:text-base max-w-2xl leading-relaxed font-light">
+            Exploring the systems, habits, and decisions that shape meaningful progress—one day at a time.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {/* Card 1: Focus */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="liquid-glass rounded-[2rem] p-8 border border-white/5 hover:border-[#D4AF7A]/30 hover:bg-white/5 transition-all duration-500 group flex flex-col justify-between h-full gap-8 cursor-pointer"
+          >
+            <div className="flex flex-col gap-4">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF7A]">
+                Focus
+              </span>
+              <h3 
+                className="text-2xl font-normal text-white group-hover:text-[#D4AF7A] transition-colors duration-300 leading-tight"
+                style={{ fontFamily: "'Instrument Serif', serif" }}
+              >
+                The Cost of Constant Context Switching
+              </h3>
+              <p className="text-white/60 text-sm leading-relaxed font-light">
+                Why productivity isn&apos;t about doing more, but about protecting attention.
+              </p>
+            </div>
+            <div className="text-xs font-medium text-[#D4AF7A] flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">
+              Read reflection <span>→</span>
+            </div>
+          </motion.div>
+
+          {/* Card 2: Engineering */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="liquid-glass rounded-[2rem] p-8 border border-white/5 hover:border-[#D4AF7A]/30 hover:bg-white/5 transition-all duration-500 group flex flex-col justify-between h-full gap-8 cursor-pointer"
+          >
+            <div className="flex flex-col gap-4">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF7A]">
+                Engineering
+              </span>
+              <h3 
+                className="text-2xl font-normal text-white group-hover:text-[#D4AF7A] transition-colors duration-300 leading-tight"
+                style={{ fontFamily: "'Instrument Serif', serif" }}
+              >
+                Building Skill, Not Just Completing Courses
+              </h3>
+              <p className="text-white/60 text-sm leading-relaxed font-light">
+                The difference between consuming knowledge and developing mastery.
+              </p>
+            </div>
+            <div className="text-xs font-medium text-[#D4AF7A] flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">
+              Read reflection <span>→</span>
+            </div>
+          </motion.div>
+
+          {/* Card 3: Growth */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="liquid-glass rounded-[2rem] p-8 border border-white/5 hover:border-[#D4AF7A]/30 hover:bg-white/5 transition-all duration-500 group flex flex-col justify-between h-full gap-8 cursor-pointer"
+          >
+            <div className="flex flex-col gap-4">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF7A]">
+                Growth
+              </span>
+              <h3 
+                className="text-2xl font-normal text-white group-hover:text-[#D4AF7A] transition-colors duration-300 leading-tight"
+                style={{ fontFamily: "'Instrument Serif', serif" }}
+              >
+                Progress Is Often Invisible Until It Isn&apos;t
+              </h3>
+              <p className="text-white/60 text-sm leading-relaxed font-light">
+                Small daily actions compound into extraordinary long-term outcomes.
+              </p>
+            </div>
+            <div className="text-xs font-medium text-[#D4AF7A] flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">
+              Read reflection <span>→</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
       {/* ------------------------------------- */}
       {/* REACH US SECTION */}
