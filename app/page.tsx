@@ -454,7 +454,7 @@ export default function LandingPage() {
                 The Cost of Constant Context Switching
               </h3>
               <p className="text-white/60 text-sm leading-relaxed font-light">
-                Why productivity isn't about doing more, but about protecting attention.
+                Why productivity isn&apos;t about doing more, but about protecting attention.
               </p>
             </div>
             <div className="text-xs font-medium text-[#D4AF7A] flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-300">
@@ -505,7 +505,7 @@ export default function LandingPage() {
                 className="text-2xl font-normal text-white group-hover:text-[#D4AF7A] transition-colors duration-300 leading-tight"
                 style={{ fontFamily: "'Instrument Serif', serif" }}
               >
-                Progress Is Often Invisible Until It Isn't
+                Progress Is Often Invisible Until It Isn&apos;t
               </h3>
               <p className="text-white/60 text-sm leading-relaxed font-light">
                 Small daily actions compound into extraordinary long-term outcomes.
