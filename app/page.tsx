@@ -209,7 +209,7 @@ export default function LandingPage() {
               Reach Us
             </h2>
             <p className="text-white/60 text-sm md:text-base leading-relaxed font-light">
-              Have questions, ideas, or feedback? Get in touch with Ankush across any of these platforms. We'd love to hear from you.
+              Have questions, ideas, or feedback? Get in touch with Ankush across any of these platforms. We&apos;d love to hear from you.
             </p>
           </div>
 
