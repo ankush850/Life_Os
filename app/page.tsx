@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLifeStore } from "@/store/useLifeStore";
 import { Mail, Flame, Terminal, Wallet, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -321,84 +322,210 @@ export default function LandingPage() {
       </section>
 
       {/* ------------------------------------- */}
-      {/* ABOUT SECTION */}
+      {/* ABOUT SECTION (REDESIGNED GLASSMORPHISM) */}
       {/* ------------------------------------- */}
       <section
         id="about"
-        className="relative z-10 w-full max-w-6xl mx-auto px-8 py-14 mt-8 md:mt-16"
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 py-16 md:py-24 mt-8 md:mt-16 overflow-hidden"
       >
+
+
+        {/* Dark Overlay to maintain text contrast */}
+        <div className="absolute inset-0 bg-black/15 pointer-events-none -z-10" />
+
+        {/* Starfield SVG overlay */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-50 -z-10">
+          <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10%" cy="15%" r="1" fill="#fff" opacity="0.8" className="animate-pulse" style={{ animationDuration: '3s' }} />
+            <circle cx="30%" cy="25%" r="1.5" fill="#fff" opacity="0.6" />
+            <circle cx="50%" cy="10%" r="1" fill="#fff" opacity="0.9" />
+            <circle cx="70%" cy="30%" r="1.2" fill="#D4AF7A" opacity="0.7" className="animate-pulse" style={{ animationDuration: '4s', animationDelay: '1s' }} />
+            <circle cx="90%" cy="20%" r="1" fill="#fff" opacity="0.5" />
+            <circle cx="15%" cy="45%" r="1.2" fill="#fff" opacity="0.7" />
+            <circle cx="45%" cy="55%" r="1" fill="#fff" opacity="0.8" className="animate-pulse" style={{ animationDuration: '3.5s', animationDelay: '0.5s' }} />
+            <circle cx="65%" cy="50%" r="1.5" fill="#fff" opacity="0.6" />
+            <circle cx="85%" cy="60%" r="1.3" fill="#D4AF7A" opacity="0.8" />
+            <circle cx="25%" cy="75%" r="1" fill="#fff" opacity="0.4" />
+            <circle cx="55%" cy="85%" r="1.2" fill="#fff" opacity="0.9" className="animate-pulse" style={{ animationDuration: '5s' }} />
+            <circle cx="75%" cy="70%" r="1" fill="#fff" opacity="0.6" />
+            <circle cx="95%" cy="80%" r="1.5" fill="#fff" opacity="0.7" />
+          </svg>
+        </div>
+
+        {/* Ambient Glowing Nebulae Layers */}
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none -z-10" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#D4AF7A]/5 blur-[120px] pointer-events-none -z-10" />
+
+        {/* Massive Glassmorphism Panel (85-90% Transparent, Frosted, Rounded Corners 40px) */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="liquid-glass rounded-[2.5rem] py-12 px-8 md:py-14 md:px-16 border border-white/10 flex flex-col gap-10"
+          className="relative z-10 w-full max-w-5xl mx-auto px-6 py-12 md:p-14 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 shadow-[0_30px_100px_rgba(0,0,0,0.5)]"
+          style={{
+            background: 'rgba(5, 15, 35, 0.15)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            borderRadius: '40px',
+          }}
         >
-          {/* Section Header */}
-          <div className="flex flex-col gap-4 text-left">
-            <div className="inline-flex items-center gap-2 text-[#D4AF7A]">
-              <span className="text-xs font-bold uppercase tracking-[0.2em]">About LifeOS</span>
-              <div className="h-[1px] w-8 bg-[#D4AF7A]/50"></div>
-            </div>
-            <h2
-              className="text-5xl md:text-6xl font-normal leading-tight text-white tracking-tight"
-              style={{ fontFamily: "'Instrument Serif', serif" }}
-            >
-              Modern life is fragmented.
-            </h2>
-          </div>
+          {/* Soft Blue Ambient Glow around edges */}
+          <div className="absolute inset-0 rounded-[40px] shadow-[0_0_80px_rgba(59,130,246,0.15)] pointer-events-none z-0" />
 
-          {/* Core Description Container */}
-          <div
-            className="flex flex-col gap-8 w-full max-w-[70%] text-white/70 text-sm md:text-base leading-relaxed font-light text-left"
-            style={{ lineHeight: '1.8' }}
-          >
-            <p>
-              Our goals live in one app. Tasks in another. Learning progress disappears into notebooks. Financial decisions are scattered across spreadsheets and statements.
-            </p>
-            <p className="text-white font-medium text-base md:text-lg">
-              LifeOS was created to bring everything together.
-            </p>
-            <p>
-              A personal operating system for ambitious individuals seeking clarity, focus, and measurable growth. By unifying productivity, learning, financial awareness, and planning into a single workspace, LifeOS turns scattered efforts into intentional progress.
-            </p>
-          </div>
+          {/* Left Column: Content */}
+          <div className="w-full lg:w-7/12 flex flex-col gap-6 text-left relative z-10">
+            <div className="flex flex-col gap-3">
+              <div className="text-[#D4AF7A] text-xs font-semibold uppercase tracking-[0.2em] flex items-center gap-2">
+                <span>ABOUT LIFEOS</span>
+                <div className="h-[1px] w-6 bg-[#D4AF7A]/60"></div>
+              </div>
 
-          {/* Thin Gold Divider Line */}
-          <div className="w-full h-[0.5px] bg-gradient-to-r from-transparent via-[#D4A45F]/20 to-transparent mt-8 mb-4"></div>
-
-          {/* Integrated Philosophy Section */}
-          <div className="relative w-full flex flex-col items-center justify-center gap-5 text-center py-4">
-            {/* Subtle Star Particles (Low opacity) */}
-            <svg className="absolute -top-2 left-[20%] size-2.5 text-[#D4A45F]/15 animate-pulse pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z" />
-            </svg>
-            <svg className="absolute bottom-2 right-[20%] size-2 text-[#D4A45F]/20 animate-pulse pointer-events-none" fill="currentColor" viewBox="0 0 24 24" style={{ animationDelay: '1s' }}>
-              <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z" />
-            </svg>
-
-            {/* Gold Label */}
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#D4A45F]">
-                THE PHILOSOPHY
-              </span>
+              <h2
+                className="text-4xl sm:text-5xl md:text-[54px] font-normal leading-[1.15] text-white tracking-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]"
+                style={{ fontFamily: "'Instrument Serif', serif" }}
+              >
+                Modern life is <br />
+                fragmented<span className="text-[#D4AF7A]">.</span>
+              </h2>
             </div>
 
-            {/* Subheading (Elegant Serif in Soft Ivory) */}
-            <p 
-              className="text-lg md:text-xl font-light text-[#F5F2EA]/80 tracking-wide max-w-2xl"
-              style={{ fontFamily: "'Cormorant Garamond', 'Instrument Serif', serif" }}
-            >
-              Because growth should not feel chaotic.
-            </p>
+            <div className="flex flex-col gap-5 text-white/75 font-light leading-relaxed text-xs sm:text-sm md:text-base">
+              <p className="text-white/90 text-sm sm:text-base md:text-lg font-normal max-w-xl">
+                Our goals live in one app. Tasks in another. Learning progress disappears into notebooks. Financial decisions are scattered across spreadsheets and statements.
+              </p>
 
-            {/* Large Glowing Hero Statement */}
-            <h3 
-              className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#F5F2EA] to-[#D4A45F]/95 drop-shadow-[0_0_10px_rgba(212,164,95,0.1)] select-none leading-none mt-1"
-              style={{ fontFamily: "'Instrument Serif', serif" }}
+              <p className="max-w-xl text-white/60">
+                LifeOS brings everything together. A personal operating system for ambitious individuals seeking clarity, focus, and measurable growth. By unifying productivity, learning, financial awareness, and planning into a single workspace, LifeOS turns scattered efforts into intentional progress.
+              </p>
+
+              {/* Core Feature Grid - 4 Floating Glass Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 text-left">
+                {/* Productivity Card */}
+                <div
+                  className="p-5 rounded-2xl hover:border-white/20 transition-all duration-300 flex flex-col gap-2 group/pillar cursor-default"
+                  style={{
+                    background: 'rgba(5, 15, 35, 0.25)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-[#D4AF7A] shadow-[0_0_8px_#D4AF7A]" />
+                    <h4 className="text-[11px] font-bold tracking-widest uppercase text-[#D4AF7A]">Productivity</h4>
+                  </div>
+                  <p className="text-white/50 text-[11px] sm:text-xs leading-relaxed font-light">
+                    Unifying tasks, projects, and daily focus in one interface to eliminate tool fragmentation.
+                  </p>
+                </div>
+
+                {/* Growth Card */}
+                <div
+                  className="p-5 rounded-2xl hover:border-white/20 transition-all duration-300 flex flex-col gap-2 group/pillar cursor-default"
+                  style={{
+                    background: 'rgba(5, 15, 35, 0.25)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]" />
+                    <h4 className="text-[11px] font-bold tracking-widest uppercase text-[#3B82F6]">Growth</h4>
+                  </div>
+                  <p className="text-white/50 text-[11px] sm:text-xs leading-relaxed font-light">
+                    Compounding daily actions, tracking consistency, and reflecting on your path over time.
+                  </p>
+                </div>
+
+                {/* Learning Card */}
+                <div
+                  className="p-5 rounded-2xl hover:border-white/20 transition-all duration-300 flex flex-col gap-2 group/pillar cursor-default"
+                  style={{
+                    background: 'rgba(5, 15, 35, 0.25)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-[#D4AF7A] shadow-[0_0_8px_#D4AF7A]" />
+                    <h4 className="text-[11px] font-bold tracking-widest uppercase text-[#D4AF7A]">Learning</h4>
+                  </div>
+                  <p className="text-white/50 text-[11px] sm:text-xs leading-relaxed font-light">
+                    Structuring DSA practice, language learning, and CS concepts in one active commitment list.
+                  </p>
+                </div>
+
+                {/* Life Management Card */}
+                <div
+                  className="p-5 rounded-2xl hover:border-white/20 transition-all duration-300 flex flex-col gap-2 group/pillar cursor-default"
+                  style={{
+                    background: 'rgba(5, 15, 35, 0.25)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]" />
+                    <h4 className="text-[11px] font-bold tracking-widest uppercase text-[#3B82F6]">Life Management</h4>
+                  </div>
+                  <p className="text-white/50 text-[11px] sm:text-xs leading-relaxed font-light">
+                    Balancing financial targets, focus metrics, and calendar timelines under a single system.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Logo */}
+          <div className="w-full lg:w-5/12 flex justify-center items-center relative z-10">
+            {/* Floating Transparent Glass Card for the logo */}
+            <div
+              className="relative w-full max-w-[320px] aspect-square rounded-[2rem] flex items-center justify-center p-8 overflow-hidden group hover:border-[#D4AF7A]/30 transition-all duration-700 shadow-2xl"
+              style={{
+                background: 'rgba(255, 255, 255, 0.02)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                border: '1px solid rgba(255, 255, 255, 0.06)',
+              }}
             >
-              It should feel intentional.
-            </h3>
+              {/* Subtle top light sheen on card */}
+              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+
+              {/* Soft blue and gold glow around logo */}
+              <div className="absolute w-40 h-40 rounded-full bg-blue-500/10 blur-[40px] pointer-events-none animate-pulse" style={{ animationDuration: '4s' }} />
+              <div className="absolute w-36 h-36 rounded-full bg-[#D4AF7A]/10 blur-[50px] pointer-events-none" style={{ animationDelay: '2s' }} />
+
+              {/* Inner fine gold border detail inside the card */}
+              <div className="absolute inset-px rounded-[1.9rem] border border-white/5 pointer-events-none" />
+
+              {/* perfectly centered logo with smooth vertical floating */}
+              <motion.div
+                className="relative z-10 flex items-center justify-center w-36 h-36 sm:w-40 sm:h-40"
+                animate={{
+                  y: [0, -8, 0],
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  ease: "easeInOut"
+                }}
+              >
+                <Image
+                  src="/logo.png"
+                  alt="LifeOS Logo"
+                  width={160}
+                  height={160}
+                  className="w-full h-full object-contain filter drop-shadow-[0_0_25px_rgba(212,175,122,0.25)] select-none pointer-events-none"
+                  priority
+                />
+              </motion.div>
+            </div>
           </div>
         </motion.div>
       </section>
@@ -447,7 +574,7 @@ export default function LandingPage() {
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF7A]">
                 Focus
               </span>
-              <h3 
+              <h3
                 className="text-2xl font-normal text-white group-hover:text-[#D4AF7A] transition-colors duration-300 leading-tight"
                 style={{ fontFamily: "'Instrument Serif', serif" }}
               >
@@ -474,7 +601,7 @@ export default function LandingPage() {
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF7A]">
                 Engineering
               </span>
-              <h3 
+              <h3
                 className="text-2xl font-normal text-white group-hover:text-[#D4AF7A] transition-colors duration-300 leading-tight"
                 style={{ fontFamily: "'Instrument Serif', serif" }}
               >
@@ -501,7 +628,7 @@ export default function LandingPage() {
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF7A]">
                 Growth
               </span>
-              <h3 
+              <h3
                 className="text-2xl font-normal text-white group-hover:text-[#D4AF7A] transition-colors duration-300 leading-tight"
                 style={{ fontFamily: "'Instrument Serif', serif" }}
               >
