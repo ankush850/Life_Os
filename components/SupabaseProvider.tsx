@@ -28,7 +28,7 @@ export default function SupabaseProvider({
 
       if (user) {
         userIdRef.current = user.id;
-        await loadUserData(user.id);
+        await loadUserData(user.id, user.email || undefined, user.user_metadata?.name || undefined);
         startStoreSync();
       } else {
         const currentStore = useLifeStore.getState();
@@ -47,7 +47,11 @@ export default function SupabaseProvider({
       if (event === "SIGNED_IN" && session?.user) {
         const userId = session.user.id;
         userIdRef.current = userId;
-        await loadUserData(userId);
+        await loadUserData(
+          userId,
+          session.user.email || undefined,
+          session.user.user_metadata?.name || undefined
+        );
         startStoreSync();
       }
 

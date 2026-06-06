@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLifeStore } from "@/store/useLifeStore";
+import { createClient } from "@/lib/supabase/client";
 import { Mail, Flame, Terminal, Wallet, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -67,7 +68,17 @@ export default function LandingPage() {
   // Redirect to dashboard if logged in
   useEffect(() => {
     if (hasHydrated && isLoggedIn) {
-      push("/dashboard");
+      const checkSession = async () => {
+        const supabase = createClient();
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          push("/dashboard");
+        } else {
+          // Stale login state
+          useLifeStore.getState().updateSettings({ isLoggedIn: false });
+        }
+      };
+      checkSession();
     }
   }, [hasHydrated, isLoggedIn, push]);
 
