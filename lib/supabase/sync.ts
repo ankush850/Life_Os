@@ -9,22 +9,72 @@ const DEBOUNCE_MS = 2000;
  * Load user data from Supabase and hydrate the Zustand store.
  * Called on auth state change (login).
  */
-export async function loadUserData(userId: string): Promise<boolean> {
+export async function loadUserData(
+  userId: string,
+  fallbackEmail?: string,
+  fallbackName?: string
+): Promise<boolean> {
   const supabase = createClient();
 
   // Load profile
-  const { data: profile } = await supabase
+  let { data: profile } = await supabase
     .from('profiles')
     .select('*')
     .eq('id', userId)
     .single();
 
   // Load user data blob
-  const { data: userData } = await supabase
+  let { data: userData } = await supabase
     .from('user_data')
     .select('data')
     .eq('id', userId)
     .single();
+
+  // If profile doesn't exist, create it (since user is authenticated now, RLS will allow it)
+  if (!profile) {
+    const state = useLifeStore.getState();
+    const { data: newProfile, error: profileError } = await supabase
+      .from('profiles')
+      .insert({
+        id: userId,
+        name: fallbackName || state.settings.name || 'Visionary',
+        email: fallbackEmail || state.settings.email || '',
+        bg_image: state.settings.bgImage || '',
+        bg_blur: state.settings.bgBlur ?? 10,
+        bg_opacity: state.settings.bgOpacity ?? 50,
+        theme: state.settings.theme || 'dark',
+        budget_limit: state.settings.budgetLimit ?? 1500,
+        monthly_income: state.settings.monthlyIncome ?? 0,
+        savings_goal: state.settings.savingsGoal ?? 0,
+        locked_month: state.settings.lockedMonth || '',
+      })
+      .select('*')
+      .single();
+
+    if (profileError) {
+      console.error('[LifeOS Sync] Error creating initial profile:', profileError.message);
+    } else if (newProfile) {
+      profile = newProfile;
+    }
+  }
+
+  // If userData doesn't exist, create it (since user is authenticated now, RLS will allow it)
+  if (!userData) {
+    const { data: newUserData, error: userDataError } = await supabase
+      .from('user_data')
+      .insert({
+        id: userId,
+        data: {},
+      })
+      .select('data')
+      .single();
+
+    if (userDataError) {
+      console.error('[LifeOS Sync] Error creating initial user_data:', userDataError.message);
+    } else if (newUserData) {
+      userData = newUserData;
+    }
+  }
 
   if (profile) {
     // Hydrate settings from profile

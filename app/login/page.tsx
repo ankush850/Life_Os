@@ -44,9 +44,19 @@ function LoginContent() {
   // Redirect if already logged in
   useEffect(() => {
     if (hasHydrated && isLoggedIn) {
-      push("/dashboard");
+      const checkSession = async () => {
+        const supabase = createClient();
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          push("/dashboard");
+        } else {
+          // Stale login state, set isLoggedIn to false
+          updateSettings({ isLoggedIn: false });
+        }
+      };
+      checkSession();
     }
-  }, [hasHydrated, isLoggedIn, push]);
+  }, [hasHydrated, isLoggedIn, push, updateSettings]);
 
   if (!hasHydrated || isLoggedIn) {
     return (
@@ -107,29 +117,43 @@ function LoginContent() {
       }
 
       if (data.user) {
-        // Create profile row in Supabase
-        await supabase.from('profiles').upsert({
-          id: data.user.id,
-          name: name,
-          email: email,
-        });
+        if (data.session) {
+          // Email confirmation is disabled (user is logged in immediately)
+          // Create profile row in Supabase
+          await supabase.from('profiles').upsert({
+            id: data.user.id,
+            name: name,
+            email: email,
+          });
 
-        // Create empty user_data row
-        await supabase.from('user_data').upsert({
-          id: data.user.id,
-          data: {},
-        });
+          // Create empty user_data row
+          await supabase.from('user_data').upsert({
+            id: data.user.id,
+            data: {},
+          });
 
-        // Update local store
-        updateSettings({
-          isLoggedIn: true,
-          name: name,
-          email: email,
-        });
+          // Update local store
+          updateSettings({
+            isLoggedIn: true,
+            name: name,
+            email: email,
+          });
 
-        setIsLoading(false);
-        router.push("/dashboard");
-        router.refresh();
+          setIsLoading(false);
+          router.push("/dashboard");
+          router.refresh();
+        } else {
+          // Email confirmation is enabled
+          setIsLoading(false);
+          setSuccessMessage("Registration successful! Please check your email inbox to confirm your account before logging in.");
+          // Clear inputs
+          setName("");
+          setEmail("");
+          setPassword("");
+          setConfirmPassword("");
+          // Switch to sign in mode so they can sign in after confirmation
+          setIsSignUp(false);
+        }
       }
     } else {
       // ── Sign In ──
